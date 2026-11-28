@@ -1,0 +1,148 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Write bug condition exploration test": [
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795003006506
+      },
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795003017389
+      },
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795003134212
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing fix)": [
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795003006628
+      },
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795003141810
+      },
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795004793514
+      }
+    ],
+    "3.1 Add CSS override for body.availability-view mobile": [
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795003006670
+      },
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795004800043
+      },
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795005296104
+      }
+    ],
+    "3.2 Add CSS override for body.students-view mobile": [
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795003006710
+      },
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795004800778
+      },
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795005296702
+      }
+    ],
+    "3.3 Add CSS override for body.doctor-view mobile": [
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795003006776
+      },
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795004801703
+      },
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795005297671
+      }
+    ],
+    "3.4 Verify bug condition exploration test now passes": [
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795003006812
+      },
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795005302971
+      },
+      {
+        "executionId": "8aa5901b-84c4-4d24-8c86-6edd36bf9581",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795006313495
+      }
+    ],
+    "3.5 Verify preservation tests still pass": [
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795003006842
+      },
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795005303916
+      },
+      {
+        "executionId": "8aa5901b-84c4-4d24-8c86-6edd36bf9581",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795006314300
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "a38d2faf-a649-4ffb-81ac-e4416dd8d4bc",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795003006888
+      },
+      {
+        "executionId": "8aa5901b-84c4-4d24-8c86-6edd36bf9581",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795006320428
+      },
+      {
+        "executionId": "8aa5901b-84c4-4d24-8c86-6edd36bf9581",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795006321124
+      }
+    ],
+    "3. Fix for mobile sticky time column overlap": [
+      {
+        "executionId": "8aa5901b-84c4-4d24-8c86-6edd36bf9581",
+        "chatSessionId": "sess_257fd360-806b-476c-a39f-797d5a9534b5",
+        "timestamp": 1795006314331
+      }
+    ]
+  }
+}

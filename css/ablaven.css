@@ -1,0 +1,688 @@
+﻿:root {
+  --egg-bg:     #05020f;
+  --egg-purple: #a240ff;
+  --egg-pink:   #ff66d8;
+  --egg-cyan:   #5cf2ff;
+  --egg-text:   rgba(255,255,255,.92);
+  --egg-muted:  rgba(255,255,255,.72);
+}
+
+/* ─────────────────────────────────────────────
+   BODY / BACKGROUND
+───────────────────────────────────────────── */
+body.ablaven-egg {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 700px at 10%  5%,  rgba(92,242,255,.20),  transparent 58%),
+    radial-gradient(1000px 700px at 92%  12%, rgba(162,64,255,.22),  transparent 52%),
+    radial-gradient(800px  580px at 55%  95%, rgba(255,102,216,.18), transparent 52%),
+    radial-gradient(600px  400px at 80%  60%, rgba(92,242,255,.10),  transparent 50%),
+    radial-gradient(500px  300px at 20%  70%, rgba(162,64,255,.10),  transparent 50%),
+    linear-gradient(180deg, #04010e, #080120 45%, #050118 75%, #04010e);
+  overflow-x: hidden;
+}
+
+/* ─────────────────────────────────────────────
+   ANIMATED AURORA BLOBS (::before / ::after)
+───────────────────────────────────────────── */
+body.ablaven-egg::before,
+body.ablaven-egg::after {
+  content: "";
+  position: fixed;
+  inset: -30vmax;
+  background:
+    radial-gradient(circle at 28% 28%, rgba(162,64,255,.22),  transparent 42%),
+    radial-gradient(circle at 72% 38%, rgba(255,102,216,.16), transparent 40%),
+    radial-gradient(circle at 50% 78%, rgba(92,242,255,.12),  transparent 44%),
+    radial-gradient(circle at 15% 65%, rgba(162,64,255,.10),  transparent 38%),
+    radial-gradient(circle at 85% 70%, rgba(92,242,255,.10),  transparent 36%);
+  filter: blur(32px);
+  opacity: .88;
+  pointer-events: none;
+  z-index: 0;
+  animation: eggFloat 16s ease-in-out infinite;
+}
+body.ablaven-egg::after {
+  opacity: .52;
+  animation-duration: 21s;
+  animation-direction: reverse;
+  filter: blur(44px);
+}
+
+@keyframes eggFloat {
+  0%   { transform: translate3d(-2%, -1.5%, 0) scale(1.02) rotate(0deg); }
+  33%  { transform: translate3d(1.5%, 2%,   0) scale(1.05) rotate(4deg); }
+  66%  { transform: translate3d(-1%, 1%,    0) scale(1.03) rotate(-3deg); }
+  100% { transform: translate3d(-2%, -1.5%, 0) scale(1.02) rotate(0deg); }
+}
+
+/* ─────────────────────────────────────────────
+   NEON GRID OVERLAY
+───────────────────────────────────────────── */
+body.ablaven-egg .egg-wrap::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .18;
+  background:
+    linear-gradient(to right,  rgba(162,64,255,.20) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(92,242,255,.15) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at 50% 30%, rgba(0,0,0,1), rgba(0,0,0,0) 68%);
+  animation: gridPulse 8s ease-in-out infinite;
+}
+
+@keyframes gridPulse {
+  0%, 100% { opacity: .14; }
+  50%       { opacity: .26; }
+}
+
+/* ─────────────────────────────────────────────
+   SCANLINES (CRT feel across whole page)
+───────────────────────────────────────────── */
+body.ablaven-egg .egg-wrap::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0,0,0,.06) 0px,
+    rgba(0,0,0,.06) 1px,
+    transparent    1px,
+    transparent    3px
+  );
+  opacity: 1;
+}
+
+/* ─────────────────────────────────────────────
+   LAYOUT
+───────────────────────────────────────────── */
+.egg-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.egg-enter {
+  /* perspective is applied inline via JS perspective() in the card transform - no CSS perspective needed */
+}
+
+/* ─────────────────────────────────────────────
+   CARD
+───────────────────────────────────────────── */
+.egg-card {
+  --mx: 50%;
+  --my: 35%;
+
+  position: relative;
+  background: rgba(14, 6, 32, .72) !important;
+  backdrop-filter: blur(22px) !important;
+  -webkit-backdrop-filter: blur(22px) !important;
+  border: 1px solid rgba(162, 64, 255, .45) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 0 0 1px rgba(162,64,255,.30),
+    0 0 40px rgba(162,64,255,.18),
+    0 0 80px rgba(162,64,255,.08),
+    0 30px 80px rgba(0,0,0,.75),
+    0 0 0 1px rgba(255,255,255,.04) inset !important;
+  overflow: hidden !important;
+  will-change: transform;
+}
+
+/* Spotlight that follows mouse - pure ::after, no ::before conflict */
+.egg-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  border-radius: inherit;
+  background:
+    radial-gradient(500px 300px at var(--mx) var(--my), rgba(255,255,255,.08), transparent 60%),
+    repeating-linear-gradient(0deg,
+      rgba(255,255,255,.012) 0,
+      rgba(255,255,255,.012) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* ::before - subtle top highlight edge only */
+.egg-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(162,64,255,.80),
+    rgba(255,102,216,.60),
+    rgba(92,242,255,.50),
+    transparent
+  );
+  z-index: 10;
+  pointer-events: none;
+  animation: topEdgePulse 3s ease-in-out infinite;
+}
+
+@keyframes topEdgePulse {
+  0%, 100% { opacity: .60; }
+  50%       { opacity: 1.0; }
+}
+
+/* Holographic scanline sweep across card */
+.egg-card .egg-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(92,242,255,.035) 48%,
+    rgba(162,64,255,.06)  50%,
+    rgba(92,242,255,.035) 52%,
+    transparent 100%
+  );
+  background-size: 100% 200%;
+  animation: holoSweep 4.5s linear infinite;
+  opacity: .75;
+}
+
+@keyframes holoSweep {
+  0%   { background-position: 0%   -100%; }
+  100% { background-position: 0%    200%; }
+}
+
+.egg-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ─────────────────────────────────────────────
+   HERO LAYOUT
+───────────────────────────────────────────── */
+.egg-hero {
+  display: grid;
+  gap: 16px;
+  position: relative;
+  overflow: hidden; /* clip the holo sweep inside the hero, not the card */
+  border-radius: 8px;
+}
+
+/* ─────────────────────────────────────────────
+   TITLE WITH GLITCH
+───────────────────────────────────────────── */
+.egg-title {
+  margin: 0;
+  letter-spacing: .6px;
+  line-height: 1.02;
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  background: linear-gradient(90deg,
+    var(--egg-purple),
+    var(--egg-pink),
+    var(--egg-cyan),
+    var(--egg-purple)
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: eggGradient 4.5s ease-in-out infinite;
+  position: relative;
+  display: inline-block;
+}
+
+@keyframes eggGradient {
+  0%   { background-position:   0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position:   0% 50%; }
+}
+
+/* Glitch pseudo-layers */
+.egg-title::before,
+.egg-title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  animation: eggGradient 4.5s ease-in-out infinite;
+}
+
+.egg-title--glitch::before {
+  opacity: .85;
+  color: rgba(92,242,255,.75);
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  background: none;
+  transform: translate(-3px, 1px);
+  mix-blend-mode: screen;
+  animation: glitchR .12s steps(2) infinite;
+}
+
+.egg-title--glitch::after {
+  opacity: .75;
+  color: rgba(255,102,216,.70);
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  background: none;
+  transform: translate(3px, -1px);
+  mix-blend-mode: screen;
+  animation: glitchB .12s steps(2) infinite;
+}
+
+@keyframes glitchR {
+  0%  { transform: translate(-3px,  1px) scaleX(1.01); clip-path: inset(30% 0 40% 0); }
+  50% { transform: translate(-5px, -1px) scaleX(1.00); clip-path: inset(60% 0 10% 0); }
+}
+@keyframes glitchB {
+  0%  { transform: translate( 3px, -1px) scaleX(.99); clip-path: inset(10% 0 60% 0); }
+  50% { transform: translate( 5px,  2px) scaleX(1.0); clip-path: inset(40% 0 20% 0); }
+}
+
+/* ─────────────────────────────────────────────
+   BY / NAME / JOKE
+───────────────────────────────────────────── */
+.egg-by {
+  margin-top: -6px;
+  color: rgba(255,255,255,.82);
+  font-weight: 800;
+  letter-spacing: .28px;
+}
+
+.egg-realname {
+  color: rgba(255,255,255,.78);
+  font-size: 1.04rem;
+  margin-top: 10px;
+  letter-spacing: .16px;
+}
+
+.egg-joke {
+  margin-top: 14px;
+  color: rgba(255,255,255,.80);
+  font-size: 0.98rem;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(162,64,255,.28);
+  background: linear-gradient(90deg, rgba(162,64,255,.12), rgba(255,102,216,.08));
+  width: fit-content;
+  box-shadow: 0 10px 30px rgba(0,0,0,.22);
+}
+
+.egg-joke strong {
+  color: rgba(255,255,255,.96);
+}
+
+/* ─────────────────────────────────────────────
+   DIVIDER
+───────────────────────────────────────────── */
+.egg-divider {
+  height: 1px;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg,
+    rgba(162,64,255,0),
+    rgba(162,64,255,.85),
+    rgba(255,102,216,.65),
+    rgba(92,242,255,.45),
+    rgba(162,64,255,0)
+  );
+  opacity: .80;
+  filter: drop-shadow(0 0 18px rgba(162,64,255,.30));
+  animation: dividerPulse 3.5s ease-in-out infinite;
+}
+
+@keyframes dividerPulse {
+  0%, 100% { opacity: .65; filter: drop-shadow(0 0 14px rgba(162,64,255,.22)); }
+  50%       { opacity: .92; filter: drop-shadow(0 0 28px rgba(162,64,255,.50)); }
+}
+
+/* ─────────────────────────────────────────────
+   SUBTITLE
+───────────────────────────────────────────── */
+.egg-sub {
+  color: var(--egg-muted);
+  margin: 0;
+  line-height: 1.55;
+  font-size: 1.06rem;
+}
+
+/* ─────────────────────────────────────────────
+   BADGE - neon flicker
+───────────────────────────────────────────── */
+.egg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(162,64,255,.38);
+  background: rgba(162,64,255,.12);
+  color: rgba(255,255,255,.94);
+  font-weight: 800;
+  letter-spacing: .18px;
+  animation: badgeFlicker 6s ease-in-out infinite;
+  box-shadow:
+    0 0 18px rgba(162,64,255,.18),
+    0 0 40px rgba(162,64,255,.08);
+}
+
+@keyframes badgeFlicker {
+  0%, 100% { opacity: 1;    box-shadow: 0 0 18px rgba(162,64,255,.20), 0 0 40px rgba(162,64,255,.08); }
+  8%        { opacity: .82;  box-shadow: 0 0  6px rgba(162,64,255,.10); }
+  9%        { opacity: 1;    box-shadow: 0 0 22px rgba(162,64,255,.30); }
+  42%       { opacity: 1;    box-shadow: 0 0 18px rgba(162,64,255,.20), 0 0 40px rgba(162,64,255,.08); }
+  43%       { opacity: .72;  box-shadow: 0 0  4px rgba(162,64,255,.05); }
+  44%       { opacity: 1;    box-shadow: 0 0 28px rgba(162,64,255,.38); }
+  70%       { opacity: 1;    box-shadow: 0 0 18px rgba(162,64,255,.20), 0 0 40px rgba(162,64,255,.08); }
+  71%       { opacity: .88; }
+  72%       { opacity: 1; }
+}
+
+/* ─────────────────────────────────────────────
+   ACTIONS / BUTTONS
+───────────────────────────────────────────── */
+.egg-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+body.ablaven-egg .btn {
+  border-color: rgba(162,64,255,.36);
+  box-shadow: 0 16px 36px rgba(0,0,0,.38), 0 0 18px rgba(162,64,255,.12);
+  font-size: 1.06rem;
+  padding: 12px 24px;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+
+body.ablaven-egg .btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.12);
+  box-shadow: 0 20px 44px rgba(0,0,0,.45), 0 0 32px rgba(162,64,255,.28);
+}
+
+/* ─────────────────────────────────────────────
+   ENTRANCE ANIMATION
+   - opacity only on .egg-enter, JS owns transform on .egg-card
+───────────────────────────────────────────── */
+.egg-enter {
+  opacity: 0;
+}
+.egg-enter.egg-entered {
+  opacity: 1;
+  transition: opacity .65s cubic-bezier(.22,1,.36,1);
+}
+
+/* No CSS transform/animation on .egg-card - JS RAF owns transform entirely */
+
+/* ─────────────────────────────────────────────
+   PARTICLE CANVAS
+───────────────────────────────────────────── */
+#eggParticles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .82;
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────────── */
+@media (max-width: 720px) {
+  .egg-title {
+    font-size: clamp(2.2rem, 8vw, 3.2rem);
+  }
+  .egg-sub {
+    font-size: 0.98rem;
+  }
+  .egg-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .egg-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .egg-card {
+    padding: 18px !important;
+  }
+  .egg-title {
+    font-size: clamp(1.9rem, 9.5vw, 2.7rem);
+  }
+  .egg-joke {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   NEUTRALISE style.css .card overrides on egg card
+───────────────────────────────────────────── */
+/* Kill any CSS transform transition - JS RAF is sole driver of the tilt */
+body.ablaven-egg .egg-card,
+body.ablaven-egg .egg-card:hover {
+  /* no transform transition - would fight the JS lerp */
+}
+
+/* ─────────────────────────────────────────────
+   REDUCED MOTION FALLBACK
+───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  body.ablaven-egg::before,
+  body.ablaven-egg::after,
+  .egg-title,
+  .egg-card::before,
+  .egg-badge,
+  .egg-divider,
+  body.ablaven-egg .egg-wrap::before,
+  .egg-card .egg-hero::before {
+    animation: none !important;
+  }
+  .egg-enter {
+    opacity: 1;
+    transform: none;
+  }
+  .egg-title--glitch::before,
+  .egg-title--glitch::after {
+    display: none;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   NEW FEATURES STYLES
+   ══════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────
+   ACHIEVEMENT TOAST NOTIFICATIONS
+───────────────────────────────────────────── */
+.achievement-container {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.achievement-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, rgba(162,64,255,0.95), rgba(255,102,216,0.95));
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 12px;
+  box-shadow: 
+    0 8px 32px rgba(162,64,255,0.5),
+    0 0 60px rgba(255,102,216,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+  backdrop-filter: blur(12px);
+  transform: translateX(400px);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  min-width: 300px;
+  pointer-events: all;
+}
+
+.achievement-toast.achievement-show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.achievement-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+  animation: achievementBounce 0.6s ease-in-out;
+}
+
+@keyframes achievementBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2) rotate(10deg); }
+}
+
+.achievement-content {
+  flex: 1;
+}
+
+.achievement-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.achievement-desc {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.95);
+  line-height: 1.3;
+}
+
+/* ─────────────────────────────────────────────
+   SOUND TOGGLE BUTTON
+───────────────────────────────────────────── */
+.sound-toggle-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 9999;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, rgba(162,64,255,0.9), rgba(92,242,255,0.9));
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 50px;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 
+    0 4px 20px rgba(162,64,255,0.4),
+    0 0 40px rgba(92,242,255,0.2),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.sound-toggle-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 
+    0 8px 30px rgba(162,64,255,0.6),
+    0 0 60px rgba(92,242,255,0.4);
+  background: linear-gradient(135deg, rgba(162,64,255,1), rgba(92,242,255,1));
+}
+
+.sound-toggle-btn:active {
+  transform: translateY(-1px) scale(1.02);
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE ADJUSTMENTS FOR NEW FEATURES
+───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .achievement-container {
+    top: 80px;
+    right: 10px;
+    left: 10px;
+  }
+  
+  .achievement-toast {
+    min-width: unset;
+  }
+  
+  .sound-toggle-btn {
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 16px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .achievement-container {
+    top: 70px;
+  }
+  
+  .achievement-toast {
+    padding: 12px 16px;
+  }
+  
+  .achievement-icon {
+    font-size: 2rem;
+  }
+  
+  .achievement-title {
+    font-size: 0.95rem;
+  }
+  
+  .achievement-desc {
+    font-size: 0.8rem;
+  }
+  
+  .sound-toggle-btn {
+    bottom: 15px;
+    right: 15px;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   REDUCED MOTION ADJUSTMENTS
+───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .achievement-toast {
+    transition: opacity 0.3s ease;
+  }
+  
+  .achievement-icon {
+    animation: none !important;
+  }
+  
+  .sound-toggle-btn {
+    transition: none;
+  }
+  
+  .sound-toggle-btn:hover {
+    transform: none;
+  }
+}
